@@ -1,0 +1,29 @@
+[project]
+name = "claude-test-assistant"
+version = "1.0.0"
+description = "Generate test cases from user stories with Claude, and test the AI output itself."
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Veronika Ondrušová" }]
+dependencies = [
+    "anthropic>=2.17,<3",
+    "pydantic>=2.10,<3",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.3"]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+    "llm: calls the real Claude API (needs ANTHROPIC_API_KEY or RUN_LLM_EVALS=1, costs money)",
+]
+addopts = "-ra"

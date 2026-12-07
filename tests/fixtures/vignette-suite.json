@@ -1,0 +1,234 @@
+{
+  "feature": "Nákup elektronické dálniční známky",
+  "test_cases": [
+    {
+      "id": "TC-01",
+      "title": "Nabídka obsahuje všechny čtyři typy známky",
+      "type": "positive",
+      "priority": "high",
+      "acceptance_criteria": [
+        1
+      ],
+      "preconditions": [
+        "Zákazník je na stránce nákupu dálniční známky."
+      ],
+      "steps": [
+        "Otevři výběr typu známky."
+      ],
+      "expected_result": "Jsou nabídnuty právě 4 typy: 1denní, 10denní, 30denní a roční."
+    },
+    {
+      "id": "TC-02",
+      "title": "Úspěšný nákup roční známky",
+      "type": "positive",
+      "priority": "high",
+      "acceptance_criteria": [
+        1,
+        2,
+        6
+      ],
+      "preconditions": [
+        "Zákazník je na stránce nákupu dálniční známky."
+      ],
+      "steps": [
+        "Vyber roční známku.",
+        "Zadej SPZ 1AB2345 do obou polí.",
+        "Jako začátek platnosti zvol dnešní datum.",
+        "Pokračuj na souhrn."
+      ],
+      "expected_result": "Souhrn zobrazí SPZ 1AB2345, roční známku, správný začátek a konec platnosti a cenu."
+    },
+    {
+      "id": "TC-03",
+      "title": "SPZ s 2 znaky (dolní hranice) je přijata",
+      "type": "boundary",
+      "priority": "medium",
+      "acceptance_criteria": [
+        2
+      ],
+      "preconditions": [
+        "Zákazník je na stránce nákupu dálniční známky."
+      ],
+      "steps": [
+        "Zadej SPZ AB do obou polí.",
+        "Pokračuj."
+      ],
+      "expected_result": "Formulář SPZ přijme a pustí zákazníka dál."
+    },
+    {
+      "id": "TC-04",
+      "title": "SPZ s 1 znakem je odmítnuta",
+      "type": "boundary",
+      "priority": "medium",
+      "acceptance_criteria": [
+        2
+      ],
+      "preconditions": [
+        "Zákazník je na stránce nákupu dálniční známky."
+      ],
+      "steps": [
+        "Zadej SPZ A do obou polí.",
+        "Pokračuj."
+      ],
+      "expected_result": "Zobrazí se chyba o neplatné délce SPZ a zákazník nemůže pokračovat."
+    },
+    {
+      "id": "TC-05",
+      "title": "SPZ s 10 znaky (horní hranice) je přijata",
+      "type": "boundary",
+      "priority": "medium",
+      "acceptance_criteria": [
+        2
+      ],
+      "preconditions": [
+        "Zákazník je na stránce nákupu dálniční známky."
+      ],
+      "steps": [
+        "Zadej SPZ ABCDE12345 do obou polí.",
+        "Pokračuj."
+      ],
+      "expected_result": "Formulář SPZ přijme."
+    },
+    {
+      "id": "TC-06",
+      "title": "SPZ s 11 znaky je odmítnuta",
+      "type": "boundary",
+      "priority": "medium",
+      "acceptance_criteria": [
+        2
+      ],
+      "preconditions": [
+        "Zákazník je na stránce nákupu dálniční známky."
+      ],
+      "steps": [
+        "Zadej SPZ ABCDE123456 do obou polí.",
+        "Pokračuj."
+      ],
+      "expected_result": "Zobrazí se chyba o neplatné délce SPZ."
+    },
+    {
+      "id": "TC-07",
+      "title": "SPZ s diakritikou je odmítnuta",
+      "type": "negative",
+      "priority": "medium",
+      "acceptance_criteria": [
+        2
+      ],
+      "preconditions": [
+        "Zákazník je na stránce nákupu dálniční známky."
+      ],
+      "steps": [
+        "Zadej SPZ 1ŘB2345 do obou polí.",
+        "Pokračuj."
+      ],
+      "expected_result": "Zobrazí se chyba o nepovolených znacích."
+    },
+    {
+      "id": "TC-08",
+      "title": "Mezery a pomlčky se odstraní, písmena se převedou na velká",
+      "type": "positive",
+      "priority": "medium",
+      "acceptance_criteria": [
+        3
+      ],
+      "preconditions": [
+        "Zákazník je na stránce nákupu dálniční známky."
+      ],
+      "steps": [
+        "Do prvního pole zadej '1ab-23 45'.",
+        "Opusť pole."
+      ],
+      "expected_result": "V poli je hodnota 1AB2345."
+    },
+    {
+      "id": "TC-09",
+      "title": "Rozdílné SPZ v obou polích",
+      "type": "negative",
+      "priority": "high",
+      "acceptance_criteria": [
+        4
+      ],
+      "preconditions": [
+        "Zákazník je na stránce nákupu dálniční známky."
+      ],
+      "steps": [
+        "Do prvního pole zadej 1AB2345.",
+        "Do druhého pole zadej 1AB2346.",
+        "Pokračuj."
+      ],
+      "expected_result": "Zobrazí se chyba o neshodě SPZ a zákazník nemůže pokračovat."
+    },
+    {
+      "id": "TC-10",
+      "title": "Začátek platnosti za 30 dní je povolen",
+      "type": "boundary",
+      "priority": "medium",
+      "acceptance_criteria": [
+        5
+      ],
+      "preconditions": [
+        "Zákazník je na stránce nákupu dálniční známky."
+      ],
+      "steps": [
+        "Vyber 10denní známku.",
+        "Jako začátek platnosti zvol datum za 30 dní."
+      ],
+      "expected_result": "Datum je přijato."
+    },
+    {
+      "id": "TC-11",
+      "title": "Začátek platnosti za 31 dní je odmítnut",
+      "type": "boundary",
+      "priority": "medium",
+      "acceptance_criteria": [
+        5
+      ],
+      "preconditions": [
+        "Zákazník je na stránce nákupu dálniční známky."
+      ],
+      "steps": [
+        "Vyber 10denní známku.",
+        "Jako začátek platnosti zvol datum za 31 dní."
+      ],
+      "expected_result": "Datum nelze vybrat nebo se zobrazí chyba."
+    },
+    {
+      "id": "TC-12",
+      "title": "Začátek platnosti včera je odmítnut",
+      "type": "negative",
+      "priority": "medium",
+      "acceptance_criteria": [
+        5
+      ],
+      "preconditions": [
+        "Zákazník je na stránce nákupu dálniční známky."
+      ],
+      "steps": [
+        "Vyber 1denní známku.",
+        "Jako začátek platnosti zvol včerejší datum."
+      ],
+      "expected_result": "Datum nelze vybrat nebo se zobrazí chyba."
+    },
+    {
+      "id": "TC-13",
+      "title": "SPZ s pokusem o HTML injekci",
+      "type": "security",
+      "priority": "low",
+      "acceptance_criteria": [
+        2
+      ],
+      "preconditions": [
+        "Zákazník je na stránce nákupu dálniční známky."
+      ],
+      "steps": [
+        "Do obou polí zadej <script>alert(1)</script>.",
+        "Pokračuj."
+      ],
+      "expected_result": "Hodnota je odmítnuta jako neplatná a na stránce se nespustí žádný skript."
+    }
+  ],
+  "open_questions": [
+    "Platí stejná pravidla SPZ i pro zahraniční vozidla?",
+    "Jak se počítá konec platnosti 10denní známky, pokud začíná dnes odpoledne?"
+  ]
+}

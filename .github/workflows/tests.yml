@@ -1,0 +1,66 @@
+name: Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+  schedule:
+    # Každé pondělí: evaly nad aktuálním modelem odhalí, když se kvalita výstupu změní.
+    - cron: '0 8 * * 1'
+
+jobs:
+  unit:
+    # Bez API: rychlé, zdarma a deterministické.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -e ".[test]"
+      - run: pytest -m "not llm" -v
+
+  llm-evals:
+    # Skutečné volání Claude: jen ručně a jednou týdně, a jen když je nastavený secret.
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' }}
+    needs: unit
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -e ".[test]"
+
+      - name: Run LLM evals
+        if: ${{ env.ANTHROPIC_API_KEY != '' }}
+        run: pytest -m llm -v
+
+      - name: Explain skipped evals
+        if: ${{ env.ANTHROPIC_API_KEY == '' }}
+        run: echo "::notice::LLM evals skipped - add the ANTHROPIC_API_KEY repository secret to run them."
+
+      - name: Add generated test cases to the run summary
+        if: ${{ !cancelled() && env.ANTHROPIC_API_KEY != '' }}
+        run: |
+          for f in eval-output/*.md; do
+            [ -f "$f" ] || continue
+            echo "<details><summary>$(basename "$f")</summary>" >> "$GITHUB_STEP_SUMMARY"
+            echo >> "$GITHUB_STEP_SUMMARY"
+            cat "$f" >> "$GITHUB_STEP_SUMMARY"
+            echo "</details>" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - name: Upload generated test cases and judge verdicts
+        if: ${{ !cancelled() && env.ANTHROPIC_API_KEY != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: eval-output
+          path: eval-output/
+          retention-days: 30
