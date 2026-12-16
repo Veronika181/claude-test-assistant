@@ -2,6 +2,8 @@
 
 [![Tests](https://github.com/Veronika181/claude-test-assistant/actions/workflows/tests.yml/badge.svg)](https://github.com/Veronika181/claude-test-assistant/actions/workflows/tests.yml)
 
+![pytest run: 14 passed, LLM evals skipped locally without an API key (they run in CI)](docs/images/test-run.png)
+
 **AI in testing, from both sides:**
 
 1. **AI helps the tester.** Give it a user story with acceptance criteria and [Claude](https://www.anthropic.com/claude) designs test cases: positive, negative, boundary-value and security cases, each linked to the criteria it verifies, plus open questions for the team. Output as Markdown, Gherkin (`.feature`) or JSON.
